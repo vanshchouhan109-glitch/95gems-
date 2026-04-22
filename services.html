@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Services | 95GEMS Rotterdam</title>
+  <meta name="description" content="Explore 95GEMS's full service menu — from premium tooth gems to professional ear piercings in Rotterdam.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* ── Image Service Cards ─── */
+    .svc-img-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+    }
+
+    .svc-img-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .svc-img-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .svc-img-wrap {
+      width: 100%;
+      height: 280px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .svc-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .svc-img-card:hover .svc-img-wrap img {
+      transform: scale(1.08);
+    }
+
+    .svc-img-body {
+      padding: 36px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .svc-img-body h3 { 
+      font-size: 1.6rem; 
+      margin-bottom: 12px; 
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    
+    .svc-img-body h3 i {
+      color: var(--gold);
+      font-size: 1.2rem;
+    }
+
+    .svc-img-body p { 
+      color: var(--muted); 
+      font-size: 0.95rem; 
+      line-height: 1.7;
+      margin-bottom: 24px; 
+      flex: 1; 
+    }
+
+    .svc-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 50px;
+      background: var(--beige);
+      color: var(--muted);
+    }
+
+    .tag.gold { background: rgba(197,160,89,0.12); color: var(--gold-dark); }
+
+    /* ── Signature Treatment ─── */
+    .signature-treatment {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .sig-img {
+      height: 100%;
+      min-height: 400px;
+      object-fit: cover;
+    }
+
+    .sig-content {
+      background: var(--dark);
+      padding: 60px 50px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .sig-content .label { color: var(--gold-light); }
+    .sig-content h2 { color: var(--white); margin-bottom: 20px; }
+    .sig-content p { color: #aaa; font-size: 0.9rem; margin-bottom: 14px; }
+
+    .sig-steps {
+      margin: 24px 0 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .sig-step {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: #bbb;
+      font-size: 0.88rem;
+    }
+
+    .sig-step-num {
+      width: 32px;
+      height: 32px;
+      min-width: 32px;
+      border-radius: 50%;
+      background: rgba(197,160,89,0.2);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    /* ── Hygiene Banner ─── */
+    .hygiene-banner {
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+      border-radius: var(--radius);
+      padding: 60px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .hygiene-banner h2 { color: var(--white); margin-bottom: 16px; }
+    .hygiene-banner p { color: rgba(255,255,255,0.85); font-size: 0.92rem; }
+
+    .hygiene-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .hygiene-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: var(--white);
+      font-size: 0.9rem;
+    }
+
+    .hygiene-item i {
+      color: rgba(255,255,255,0.7);
+      font-size: 1rem;
+      width: 20px;
+    }
+
+    @media (max-width: 900px) {
+      .svc-img-grid { grid-template-columns: 1fr; }
+      .signature-treatment { grid-template-columns: 1fr; }
+      .sig-img { min-height: 280px; width: 100%; }
+      .hygiene-banner { grid-template-columns: 1fr; padding: 40px 28px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="navbar solid" id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="logo"><span class="logo-main">95GEMS</span><span class="logo-sub">Premium Tooth Gems & Piercings · Rotterdam</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="services.html" class="active">Services</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="reviews.html">Reviews</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <a href="contact.html#book" class="btn btn-primary">Book Now</a>
+    <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+<div class="drawer-overlay"></div>
+<aside class="mobile-drawer">
+  <button class="drawer-close"><i class="fas fa-times"></i></button>
+  <a href="index.html" class="logo"><span class="logo-main" style="color:var(--dark)">95GEMS</span><span class="logo-sub">Rotterdam</span></a>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="reviews.html">Reviews</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <a href="contact.html#book" class="btn btn-primary">Book Appointment</a>
+</aside>
+
+<!-- PAGE HERO -->
+<div class="page-hero" style="background-image:url('https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&q=80&w=1600')">
+  <div class="page-hero-content">
+    <span class="label">Our Treatments</span>
+    <h1>Luxury Services Menu</h1>
+  </div>
+</div>
+
+<!-- SIGNATURE TREATMENT -->
+<section class="section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="label">Featured</span>
+      <h2 class="section-title">The 95GEMS Signature Freestyle</h2>
+    </div>
+    <div class="signature-treatment reveal">
+      <img class="sig-img" src="https://images.unsplash.com/photo-1588513745265-d018b375b47a?auto=format&fit=crop&q=80&w=800" alt="Tooth Gems Freestyle Design">
+      <div class="sig-content">
+        <span class="label">Custom Design</span>
+        <h2>Full Freestyle & Composite Art</h2>
+        <p>Our most exclusive service — a fully custom tooth gem layout utilizing multiple Swarovski crystals, custom gold charms, and intricate patterns across your smile.</p>
+        <div class="sig-steps">
+          <div class="sig-step"><span class="sig-step-num">1</span> Personalized smile consultation & design</div>
+          <div class="sig-step"><span class="sig-step-num">2</span> Safe tooth preparation and cleaning</div>
+          <div class="sig-step"><span class="sig-step-num">3</span> Gem selection and placement preview</div>
+          <div class="sig-step"><span class="sig-step-num">4</span> Professional bonding with dental-grade composite</div>
+          <div class="sig-step"><span class="sig-step-num">5</span> LED light curing for permanent hold</div>
+          <div class="sig-step"><span class="sig-step-num">6</span> Final polish and shine check</div>
+          <div class="sig-step"><span class="sig-step-num">7</span> Aftercare instructions provided</div>
+        </div>
+        <a href="contact.html#book" class="btn btn-primary">Book Your Freestyle</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ALL SERVICES -->
+<section class="section bg-alt">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="label">Full Menu</span>
+      <h2 class="section-title">All Treatments</h2>
+    <div class="svc-img-grid">
+      <!-- 1. Tooth Gems -->
+      <div class="svc-img-card reveal">
+        <div class="svc-img-wrap">
+          <img src="https://images.unsplash.com/photo-1498842812179-c81beecf902c?auto=format&fit=crop&q=80&w=800" alt="Tooth Gems">
+        </div>
+        <div class="svc-img-body">
+          <h3><i class="far fa-gem"></i> Premium Tooth Gems</h3>
+          <p>Get the ultimate smile upgrade with our exclusive Swarovski crystals, 18k gold charms, and authentic diamonds. Our application process uses dental-grade composite for a completely safe, painless, and damage-free bond that lasts.</p>
+          <div class="svc-tags">
+            <span class="tag gold">Most Popular</span>
+            <span class="tag">15 - 60 min</span>
+          </div>
+        </div>
+      </div>
+      
+      <!-- 2. Ear Piercings -->
+      <div class="svc-img-card reveal delay-1">
+        <div class="svc-img-wrap">
+          <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&q=80&w=800" alt="Ear Piercing">
+        </div>
+        <div class="svc-img-body">
+          <h3><i class="fas fa-ring"></i> Fine Ear Piercing</h3>
+          <p>Expert lobe and cartilage piercing services using single-use sterile needles. We only use implant-grade titanium and 18k solid gold jewelry to ensure optimal healing. Let our experts curate a stunning piercing project tailored specifically to your ear anatomy.</p>
+          <div class="svc-tags">
+            <span class="tag">Safe & Sterile</span>
+            <span class="tag">30 - 45 min</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Teeth Whitening -->
+      <div class="svc-img-card reveal">
+        <div class="svc-img-wrap">
+          <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&q=80&w=800" alt="Teeth Whitening">
+        </div>
+        <div class="svc-img-body">
+          <h3><i class="fas fa-tooth"></i> Cosmetic Teeth Whitening</h3>
+          <p>Achieve a brilliantly white smile with our professional, highly effective cosmetic teeth whitening treatment. Designed to be completely painless and safe for your enamel, this service can brighten your teeth up to 8 shades in a single relaxing session.</p>
+          <div class="svc-tags">
+            <span class="tag">Painless</span>
+            <span class="tag">60 min</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Grillz -->
+      <div class="svc-img-card reveal delay-1">
+        <div class="svc-img-wrap">
+          <img src="https://images.unsplash.com/photo-1621609149996-339cbaea54fa?auto=format&fit=crop&q=80&w=800" alt="Custom Grillz">
+        </div>
+        <div class="svc-img-body">
+          <h3><i class="fas fa-crown"></i> Custom Grillz</h3>
+          <p>Make a bold statement with custom-fitted, removable dental jewelry. We take precision molds of your teeth to create perfectly fitting grillz made from premium materials like solid gold and silver. Choose from classic caps to fully iced-out sets.</p>
+          <div class="svc-tags">
+            <span class="tag gold">Exclusive</span>
+            <span class="tag">Custom Order</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<!-- HYGIENE BANNER -->
+<section class="section">
+  <div class="container">
+    <div class="hygiene-banner reveal">
+      <div>
+        <span class="label" style="color:rgba(255,255,255,0.7)">Safety First</span>
+        <h2>Hygiene & Quality</h2>
+        <p>At 95GEMS, safety and hygiene are our top priorities. Every application and piercing is conducted using professional, sterile equipment.</p>
+      </div>
+      <div class="hygiene-list">
+        <div class="hygiene-item"><i class="fas fa-check-circle"></i> Professional dental-grade adhesives</div>
+        <div class="hygiene-item"><i class="fas fa-check-circle"></i> 100% sterile tools and single-use needles</div>
+        <div class="hygiene-item"><i class="fas fa-check-circle"></i> Implant-grade titanium & 18k gold jewelry</div>
+        <div class="hygiene-item"><i class="fas fa-check-circle"></i> Completely painless tooth gem process</div>
+        <div class="hygiene-item"><i class="fas fa-check-circle"></i> No drilling or damage to enamel</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section style="background:var(--dark);padding:80px 0;text-align:center">
+  <div class="container">
+    <span class="label" style="color:var(--gold-light)">Let's Begin</span>
+    <h2 class="section-title" style="color:var(--white);margin-bottom:18px">Ready to Book Your Treatment?</h2>
+    <p style="color:#aaa;margin-bottom:36px">Choose any service and let us take care of the rest. Your smile and style deserve it.</p>
+    <a href="contact.html#book" class="btn btn-primary btn-lg">Book an Appointment</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo"><span class="logo-main">95GEMS</span><span class="logo-sub">Rotterdam</span></a>
+        <p>The Netherlands' premier studio for tooth gems and fine ear piercings. Upgrade your look with our exclusive jewelry.</p>
+        <div class="socials">
+          <a href="https://instagram.com/95gems" target="_blank"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://wa.me/31600000000" target="_blank"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="footer-col"><h4>Pages</h4><ul>
+        <li><a href="index.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+        <li><a href="about.html"><i class="fas fa-chevron-right"></i> About</a></li>
+        <li><a href="services.html"><i class="fas fa-chevron-right"></i> Services</a></li>
+        <li><a href="gallery.html"><i class="fas fa-chevron-right"></i> Gallery</a></li>
+        <li><a href="reviews.html"><i class="fas fa-chevron-right"></i> Reviews</a></li>
+        <li><a href="contact.html"><i class="fas fa-chevron-right"></i> Contact</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Contact</h4><ul>
+        <li><a href="#"><i class="fas fa-map-marker-alt"></i> Rotterdam</a></li>
+        <li><a href="tel:+31645359819"><i class="fas fa-phone-alt"></i> +31 6 45359819</a></li>
+        <li><a href="mailto:ninetyfivegems@gmail.com"><i class="fas fa-envelope"></i> ninetyfivegems@gmail.com</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Hours</h4><ul>
+        <li><a href="#"><i class="far fa-clock"></i> Mon–Fri: 09:00–18:00</a></li>
+        <li><a href="#"><i class="far fa-clock"></i> Saturday: 10:00–15:00</a></li>
+        <li><a href="#"><i class="far fa-clock"></i> Sunday: Closed</a></li>
+      </ul></div>
+    </div>
+  </div>
+  <div class="footer-bottom"><div class="container"><p>© 2026 95GEMS Rotterdam. All rights reserved.</p></div></div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
+
+
+
+

@@ -1,0 +1,130 @@
+/* ============================================================
+   95GEMS — Teeth Opening Preloader
+   ============================================================ */
+
+/* Lock body scroll while preloader is active */
+body.preloading {
+  overflow: hidden;
+}
+
+/* ── Wrapper ───────────────────────────────────────────────── */
+#preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  pointer-events: all;
+  overflow: hidden;
+  background-color: #000;
+  font-family: 'Cormorant Garamond', 'Georgia', serif;
+}
+
+/* ── Two halves ────────────────────────────────────────────── */
+.pre-half {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 50%;
+  /* 
+     IMPORTANT: 
+     Replace 'teeth-gems.jpg' with the actual filename of the image you uploaded.
+     Make sure the image is in the same folder as this CSS file.
+  */
+  background-image: url('teeth-gems.jpg');
+  background-size: 100vw 100vh;
+  background-repeat: no-repeat;
+  will-change: transform;
+  transition: transform 1.4s cubic-bezier(0.76, 0, 0.24, 1);
+  z-index: 2;
+}
+
+/* Top half of the teeth */
+.pre-top {
+  top: 0;
+  background-position: top center;
+  border-bottom: 3px solid #111;
+  box-shadow: 0 5px 25px rgba(0,0,0,0.8);
+}
+
+/* Bottom half of the teeth */
+.pre-bottom {
+  bottom: 0;
+  background-position: bottom center;
+  border-top: 3px solid #111;
+  box-shadow: 0 -5px 25px rgba(0,0,0,0.8);
+}
+
+/* ── Slide-apart state ─────────────────────────────────────── */
+/* When the .split class is added, the teeth open like a door */
+#preloader.split .pre-top {
+  transform: translateY(-100%);
+}
+
+#preloader.split .pre-bottom {
+  transform: translateY(100%);
+}
+
+/* Fade out the preloader background after split */
+#preloader.split {
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.6s ease 1.2s;
+}
+
+/* ── Intro Text ────────────────────────────────────────────── */
+.pre-intro-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 90vw;
+  max-width: 640px;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  pointer-events: none;
+  z-index: 5;
+  transition: opacity 0.5s ease;
+  /* Add text shadow to make it stand out against the teeth image */
+  text-shadow: 0 4px 20px rgba(0,0,0,0.9), 0 0 40px rgba(0,0,0,0.8);
+}
+
+.pre-intro-text.hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -60%);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.pre-welcome {
+  display: block;
+  font-size: clamp(0.6rem, 2.5vw, 0.8rem);
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  color: #C5A059;
+  margin-bottom: 12px;
+  animation: plFadeUp 0.7s ease both;
+}
+
+.pre-title {
+  display: block;
+  font-size: clamp(2.2rem, 9vw, 5.5rem);
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.05;
+  animation: plFadeUp 0.8s 0.15s ease both;
+}
+
+.pre-title em {
+  font-style: italic;
+  color: #C5A059;
+}
+
+/* ── Keyframes ─────────────────────────────────────────────── */
+@keyframes plFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
